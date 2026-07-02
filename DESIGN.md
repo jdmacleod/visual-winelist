@@ -126,3 +126,41 @@ elements — they should not scale with surrounding text.
   vintage, and low-confidence flag.
 - Haptic feedback: medium impact on shutter tap; success notification when
   wines arrive; error notification on error state.
+- Reduce Motion: continuous animations are replaced with a static equivalent
+  (see Motion), never removed outright — the screen must still read as "working".
+- Ongoing indeterminate indicators (the scan spinner) carry
+  `.accessibilityAddTraits(.updatesFrequently)` so a VoiceOver and/or Reduce-Motion
+  user reads them as an active process, not a hung screen.
+
+---
+
+## Motion
+
+| Element | Motion | Reduce Motion fallback |
+|---|---|---|
+| Scan spinner (`BottleSpinner`) | wineRed arc (`trim` 0→0.18) rotates 0→360° over 1.5s around a static bottle, driven by `TimelineView(.animation)` off the wall clock (survives Reduce-Motion toggle + app background→foreground; not a one-shot `.onAppear` `repeatForever`) | `TimelineView(paused:)` renders once as a static faint full ring (`wineRed.opacity(0.25)`) |
+| Stage message | `.default` crossfade on text change | Same (content change, not vestibular motion) |
+| Reassurance line | `.default` opacity fade-in when it first appears | Same |
+
+The scanning screen is **indeterminate** — there is no real progress signal
+during the Ollama vision pass, so it uses a spinner, not a fill/percentage.
+
+---
+
+## Microcopy — scan reassurance
+
+During the pre-first-image wait, a secondary line beneath the real stage message
+rotates through escalating, wine-themed reassurance copy (à la Claude Code's batch
+messaging), defined in `ScanReassurance.lines`.
+
+- **Style:** `.subheadline`, `.foregroundStyle(.secondary)`, hidden from VoiceOver
+  (`accessibilityHidden(true)`) so it doesn't re-announce every tick — the primary
+  `.headline` stage line remains the accessibility source of truth.
+- **Cadence:** first line appears after an initial quiet window (`3–4s` random), then
+  advances every `2–4s` (random jitter). A scan that resolves inside the quiet window
+  never shows a reassurance line.
+- **Order:** sequential escalation, **clamped at the last line** — it never loops back
+  (regressing from "Almost poured…" to "Still perusing…" would read as going backwards).
+- **Voice:** cellar metaphors that escalate gently ("Still perusing the list…" →
+  "Almost poured…"). Keep them warm, short, and on-brand; avoid generic
+  "still processing" phrasing.

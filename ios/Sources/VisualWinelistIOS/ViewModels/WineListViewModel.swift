@@ -8,8 +8,11 @@ class WineListViewModel {
     var wines: [WineState] = []
     var isScanning = false
     var scanMessage = ""
-    /// Coarse 0...1 scan progress for the waiting screen's bottle fill. Driven by
-    /// the SSE stage signals below, not a precise byte count.
+    /// Coarse 0...1 scan progress driven by the SSE stage signals below (not a
+    /// precise byte count). The waiting screen is now an indeterminate spinner
+    /// (see ScanningView), so this no longer feeds the UI; it's retained as the
+    /// stage-progression checkpoint the view-model tests assert against and a
+    /// hook for future determinate/telemetry use.
     var scanProgress: Double = 0
     var errorMessage: String?
     var selectedWine: WineObject?
