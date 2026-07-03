@@ -160,7 +160,6 @@ struct ContentView: View {
 
     private var scanningView: some View {
         ScanningView(
-            progress: viewModel.scanProgress,
             message: viewModel.scanMessage,
             onCancel: {
                 viewModel.cancelScan()

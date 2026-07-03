@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.5.0 (2026-07-02)
+
+### Changed
+
+- **The scanning screen now feels alive during the long analyze wait.** While the app reads a wine list, the pass before the first bottle appears can take many seconds with nothing to show. The old screen filled a bottle with wine as a progress bar, which sat still during that pass and read as frozen. It's now an indeterminate wine-red ring spinning around the bottle, with a smaller line beneath the status that rotates through gentle, escalating reassurance ("Still perusing the list…" → "Checking the vintages…" → "Almost poured…") every few seconds, so a slow scan looks like it's working, not stuck. A quick scan never shows the extra copy — it only starts after a brief quiet window. The spin is driven off the clock so it keeps moving if you leave and return to the app, and it respects Reduce Motion (a static ring, no spin) and VoiceOver (announced as an ongoing activity).
+
 ## v0.3.4.0 (2026-06-25)
 
 ### Fixed
